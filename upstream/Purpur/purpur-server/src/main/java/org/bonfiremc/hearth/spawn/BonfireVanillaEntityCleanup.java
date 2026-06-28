@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
@@ -102,7 +102,7 @@ public final class BonfireVanillaEntityCleanup {
             return false;
         }
 
-        final ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
+        final Identifier key = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
         if (key == null || !"minecraft".equals(key.getNamespace())) {
             return false;
         }
@@ -251,6 +251,6 @@ public final class BonfireVanillaEntityCleanup {
     }
 
     private static String worldKey(final ServerLevel level) {
-        return level.dimension().location().toString();
+        return level.dimension().identifier().toString();
     }
 }

@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/SlabBlock.java
 +++ b/net/minecraft/world/level/block/SlabBlock.java
-@@ -144,4 +_,25 @@
+@@ -143,4 +_,25 @@
                  return false;
          }
      }

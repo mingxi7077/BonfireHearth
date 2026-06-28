@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/StonecutterBlock.java
 +++ b/net/minecraft/world/level/block/StonecutterBlock.java
-@@ -93,4 +_,14 @@
+@@ -92,4 +_,14 @@
      protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
          return false;
      }

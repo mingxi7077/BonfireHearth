@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/CampfireBlock.java
 +++ b/net/minecraft/world/level/block/CampfireBlock.java
-@@ -124,7 +_,7 @@
+@@ -123,7 +_,7 @@
          return this.defaultBlockState()
              .setValue(WATERLOGGED, flag)
              .setValue(SIGNAL_FIRE, this.isSmokeSource(level.getBlockState(clickedPos.below())))

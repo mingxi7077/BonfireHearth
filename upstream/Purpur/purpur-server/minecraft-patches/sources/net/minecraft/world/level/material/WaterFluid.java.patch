@@ -1,7 +1,7 @@
 --- a/net/minecraft/world/level/material/WaterFluid.java
 +++ b/net/minecraft/world/level/material/WaterFluid.java
-@@ -78,6 +_,13 @@
-         return level.getGameRules().getBoolean(GameRules.RULE_WATER_SOURCE_CONVERSION);
+@@ -77,6 +_,13 @@
+         return level.getGameRules().get(GameRules.WATER_SOURCE_CONVERSION);
      }
  
 +    // Purpur start - Implement infinite liquids

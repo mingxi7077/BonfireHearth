@@ -1,20 +1,20 @@
 --- a/net/minecraft/world/entity/decoration/ArmorStand.java
 +++ b/net/minecraft/world/entity/decoration/ArmorStand.java
-@@ -91,10 +_,13 @@
+@@ -92,10 +_,13 @@
      public boolean canTickSetByAPI = false;
      private boolean noTickEquipmentDirty = false;
      // Paper end - Allow ArmorStands not to tick
 +    public boolean canMovementTick = true; // Purpur - Movement options for armor stands
  
-     public ArmorStand(EntityType<? extends ArmorStand> entityType, Level level) {
-         super(entityType, level);
+     public ArmorStand(EntityType<? extends ArmorStand> type, Level level) {
+         super(type, level);
          if (level != null) this.canTick = level.paperConfig().entities.armorStands.tick; // Paper - Allow ArmorStands not to tick
 +        if (level != null) this.canMovementTick = level.purpurConfig.armorstandMovement; // Purpur - Movement options for armor stands
 +        this.setShowArms(level != null && level.purpurConfig.armorstandPlaceWithArms); // Purpur - Config to show Armor Stand arms on spawn
      }
  
      public ArmorStand(Level level, double x, double y, double z) {
-@@ -521,6 +_,7 @@
+@@ -522,6 +_,7 @@
      // Paper start - Allow ArmorStands not to tick
      @Override
      public void tick() {
@@ -22,7 +22,7 @@
          if (!this.canTick) {
              if (this.noTickEquipmentDirty) {
                  this.noTickEquipmentDirty = false;
-@@ -811,4 +_,18 @@
+@@ -810,4 +_,18 @@
          }
      }
      // Paper end

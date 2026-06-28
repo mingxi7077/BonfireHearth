@@ -1,13 +1,13 @@
 --- a/net/minecraft/world/level/block/entity/EnchantingTableBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/EnchantingTableBlockEntity.java
 @@ -30,6 +_,7 @@
+     public float tRot;
      private static final RandomSource RANDOM = RandomSource.create();
-     @Nullable
-     private Component name;
+     private @Nullable Component name;
 +    private int lapis = 0; // Purpur - Enchantment Table Persists Lapis
  
-     public EnchantingTableBlockEntity(BlockPos pos, BlockState state) {
-         super(BlockEntityType.ENCHANTING_TABLE, pos, state);
+     public EnchantingTableBlockEntity(BlockPos pos, BlockState blockState) {
+         super(BlockEntityType.ENCHANTING_TABLE, pos, blockState);
 @@ -39,12 +_,14 @@
      protected void saveAdditional(ValueOutput output) {
          super.saveAdditional(output);
@@ -23,7 +23,7 @@
      }
  
      public static void bookAnimationTick(Level level, BlockPos pos, BlockState state, EnchantingTableBlockEntity enchantingTable) {
-@@ -136,4 +_,22 @@
+@@ -135,4 +_,22 @@
      public void removeComponentsFromTag(ValueOutput output) {
          output.discard("CustomName");
      }

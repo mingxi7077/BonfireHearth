@@ -12,7 +12,7 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -75,8 +75,8 @@ public class PurpurConfig {
         commands = new HashMap<>();
         commands.put("purpur", new PurpurCommand("purpur"));
 
-        version = getInt("config-version", 43);
-        set("config-version", 43);
+        version = getInt("config-version", 47);
+        set("config-version", 47);
 
         readConfig(PurpurConfig.class, null);
 
@@ -587,7 +587,7 @@ public class PurpurConfig {
         }
         getList("settings.blocks.grindstone.ignored-enchants", defaultCurses).forEach(key -> {
             Registry<Enchantment> registry = MinecraftServer.getServer().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-            Enchantment enchantment = registry.getValue(ResourceLocation.parse(key.toString()));
+            Enchantment enchantment = registry.getValue(Identifier.parse(key.toString()));
             if (enchantment == null) return;
             grindstoneIgnoredEnchants.add(enchantment);
         });
@@ -721,7 +721,7 @@ public class PurpurConfig {
 
     private static void blastResistanceSettings() {
         getMap("settings.blast-resistance-overrides", Collections.emptyMap()).forEach((blockId, value) -> {
-            Block block = BuiltInRegistries.BLOCK.getValue(ResourceLocation.parse(blockId));
+            Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(blockId));
             if (block == Blocks.AIR) {
                 log(Level.SEVERE, "Invalid block for `settings.blast-resistance-overrides`: " + blockId);
                 return;
@@ -753,7 +753,7 @@ public class PurpurConfig {
                 Map.entry("minecraft:purple_bed", Map.of("distance", 0.5F)),
                 Map.entry("minecraft:magenta_bed", Map.of("distance", 0.5F))
         )).forEach((blockId, value) -> {
-            Block block = BuiltInRegistries.BLOCK.getValue(ResourceLocation.parse(blockId));
+            Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(blockId));
             if (block == Blocks.AIR) {
                 log(Level.SEVERE, "Invalid block for `settings.block-fall-multipliers`: " + blockId);
                 return;
@@ -806,7 +806,7 @@ public class PurpurConfig {
             startupCommands.add(command);
         });
     }
-    
+
     public static boolean generateEndVoidRings = false;
     private static void generateEndVoidRings() {
         generateEndVoidRings = getBoolean("settings.generate-end-void-rings", generateEndVoidRings);

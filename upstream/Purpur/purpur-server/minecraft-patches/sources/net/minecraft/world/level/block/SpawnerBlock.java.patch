@@ -1,14 +1,14 @@
 --- a/net/minecraft/world/level/block/SpawnerBlock.java
 +++ b/net/minecraft/world/level/block/SpawnerBlock.java
 @@ -14,6 +_,7 @@
- import net.minecraft.world.level.block.state.BlockState;
+ import org.jspecify.annotations.Nullable;
  
  public class SpawnerBlock extends BaseEntityBlock {
 +    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
      public static final MapCodec<SpawnerBlock> CODEC = simpleCodec(SpawnerBlock::new);
  
      @Override
-@@ -38,6 +_,62 @@
+@@ -37,6 +_,62 @@
          );
      }
  
@@ -71,7 +71,7 @@
      @Override
      protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack stack, boolean dropExperience) {
          super.spawnAfterBreak(state, level, pos, stack, dropExperience);
-@@ -46,6 +_,7 @@
+@@ -45,6 +_,7 @@
  
      @Override
      public int getExpDrop(BlockState state, ServerLevel level, BlockPos pos, ItemStack stack, boolean dropExperience) {

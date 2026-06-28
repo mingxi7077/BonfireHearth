@@ -1,12 +1,12 @@
 --- a/net/minecraft/commands/CommandSourceStack.java
 +++ b/net/minecraft/commands/CommandSourceStack.java
-@@ -447,6 +_,19 @@
+@@ -430,6 +_,19 @@
      }
      // CraftBukkit end
  
 +    // Purpur start - Gamemode extra permissions
-+    public boolean testPermission(int i, String bukkitPermission) {
-+        if (hasPermission(i, bukkitPermission)) {
++    public boolean testPermission(net.minecraft.server.permissions.Permission permission, String bukkitPermission) {
++        if (hasPermission(permission, bukkitPermission)) {
 +            return true;
 +        }
 +        net.kyori.adventure.text.Component permissionMessage = getLevel().getServer().server.permissionMessage();
@@ -20,7 +20,7 @@
      public Vec3 getPosition() {
          return this.worldPosition;
      }
-@@ -531,6 +_,30 @@
+@@ -512,6 +_,30 @@
              }
          }
      }
@@ -37,11 +37,11 @@
 +        sendSuccess(net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().deserialize(message), broadcastToOps);
 +    }
 +
-+    public void sendSuccess(@Nullable net.kyori.adventure.text.Component message) {
++    public void sendSuccess(net.kyori.adventure.text.@Nullable Component message) {
 +        sendSuccess(message, false);
 +    }
 +
-+    public void sendSuccess(@Nullable net.kyori.adventure.text.Component message, boolean broadcastToOps) {
++    public void sendSuccess(net.kyori.adventure.text.@Nullable Component message, boolean broadcastToOps) {
 +        if (message == null) {
 +            return;
 +        }
@@ -51,3 +51,12 @@
  
      public void sendSuccess(Supplier<Component> messageSupplier, boolean allowLogging) {
          boolean flag = this.source.acceptsSuccess() && !this.silent;
+@@ -531,6 +_,7 @@
+     private void broadcastToAdmins(Component message) {
+         Component component = Component.translatable("chat.type.admin", this.getDisplayName(), message).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+-        GameRules gameRules = this.level.getGameRules();
++        net.minecraft.server.level.ServerLevel level = this.level != null ? this.level : this.server.overworld();
++        GameRules gameRules = level != null ? level.getGameRules() : this.server.getWorldData().getGameRules(); // Purpur - console command sources may not have a level
+         if (gameRules.get(GameRules.SEND_COMMAND_FEEDBACK)) {
+             for (ServerPlayer serverPlayer : this.server.getPlayerList().getPlayers()) {
+                 if (serverPlayer.commandSource() != this.source && serverPlayer.getBukkitEntity().hasPermission("minecraft.admin.command_feedback")) { // CraftBukkit

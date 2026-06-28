@@ -108,7 +108,7 @@ public final class BonfireEntitySyncBudget {
         if (!config.bonfireEntitySyncBudgetThrottleStaticLivingEntities || !(entity instanceof LivingEntity livingEntity) || entity instanceof Player) {
             return false;
         }
-        if (entity.hasImpulse || entity.isPassenger() || entity.getVehicle() != null || !entity.onGround() && !staticModelHint) {
+        if (entity.isPassenger() || entity.getVehicle() != null || !entity.onGround() && !staticModelHint) {
             return false;
         }
         if (livingEntity.hurtTime > 0) {

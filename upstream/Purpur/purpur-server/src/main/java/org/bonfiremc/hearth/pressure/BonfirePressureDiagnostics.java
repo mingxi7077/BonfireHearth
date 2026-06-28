@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Display;
@@ -68,7 +69,7 @@ public final class BonfirePressureDiagnostics {
                 continue;
             }
 
-            final WorldSnapshot snapshot = snapshot(level, playerCount, networkSnapshotsByWorld.get(level.dimension().location().toString()));
+            final WorldSnapshot snapshot = snapshot(level, playerCount, networkSnapshotsByWorld.get(level.dimension().identifier().toString()));
             snapshots.add(snapshot);
             totalPlayers += snapshot.players();
             totalEntities += snapshot.totalEntities();
@@ -233,7 +234,7 @@ public final class BonfirePressureDiagnostics {
         }
 
         return new WorldSnapshot(
-            level.dimension().location().toString(),
+            level.dimension().identifier().toString(),
             playerCount,
             totalEntities,
             decorativeEntities,
@@ -257,7 +258,7 @@ public final class BonfirePressureDiagnostics {
     }
 
     private static String entityTypeKey(final EntityType<?> entityType) {
-        final net.minecraft.resources.ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
+        final Identifier key = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
         return key == null ? entityType.toString() : key.toString();
     }
 

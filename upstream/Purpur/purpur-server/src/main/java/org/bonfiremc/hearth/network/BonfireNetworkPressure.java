@@ -228,7 +228,7 @@ public final class BonfireNetworkPressure {
             }
 
             snapshots.add(new WorldSnapshot(
-                level.dimension().location().toString(),
+                level.dimension().identifier().toString(),
                 level.players().size(),
                 entitySyncBytes,
                 entitySyncPackets,
@@ -290,7 +290,7 @@ public final class BonfireNetworkPressure {
     private static PlayerTickMetrics metrics(final ServerPlayer player) {
         final PlayerTickMetrics metrics = PLAYER_METRICS.computeIfAbsent(player.getUUID(), ignored -> new PlayerTickMetrics());
         metrics.touchPlayer(player);
-        metrics.ensureTick(resolveTick(player.getServer()));
+        metrics.ensureTick(resolveTick(player.level().getServer()));
         return metrics;
     }
 
@@ -564,8 +564,8 @@ public final class BonfireNetworkPressure {
 
         private void touchPlayer(final ServerPlayer player) {
             this.playerName = player.getScoreboardName();
-            this.worldKey = player.level().dimension().location().toString();
-            this.lastTouchedTick = resolveTick(player.getServer());
+            this.worldKey = player.level().dimension().identifier().toString();
+            this.lastTouchedTick = resolveTick(player.level().getServer());
         }
 
         private void ensureTick(final int tick) {

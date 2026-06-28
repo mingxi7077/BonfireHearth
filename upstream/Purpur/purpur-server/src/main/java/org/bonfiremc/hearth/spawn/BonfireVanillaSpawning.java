@@ -3,8 +3,9 @@ package org.bonfiremc.hearth.spawn;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.gamerules.GameRule;
+import net.minecraft.world.level.gamerules.GameRules;
 import org.bonfiremc.hearth.pressure.BonfireStartupGuard;
 import org.purpurmc.purpur.PurpurConfig;
 
@@ -28,11 +29,11 @@ public final class BonfireVanillaSpawning {
         return PurpurConfig.bonfireVanillaSpawningCleanupEnabled && isNaturalSpawningDisabled(level);
     }
 
-    public static boolean shouldIgnoreGameRule(final GameRules.Key<?> key) {
-        return PurpurConfig.bonfireVanillaSpawningIgnoreDoMobSpawningGameRule && key == GameRules.RULE_DOMOBSPAWNING;
+    public static boolean shouldIgnoreGameRule(final GameRule<?> key) {
+        return PurpurConfig.bonfireVanillaSpawningIgnoreDoMobSpawningGameRule && key == GameRules.SPAWN_MOBS;
     }
 
-    public static void sendCompatibilityNotice(final CommandSourceStack source, final GameRules.Key<?> key) {
+    public static void sendCompatibilityNotice(final CommandSourceStack source, final GameRule<?> key) {
         if (source == null || !PurpurConfig.bonfireVanillaSpawningWarnOnGameruleChange || !shouldIgnoreGameRule(key)) {
             return;
         }
