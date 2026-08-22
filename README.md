@@ -224,3 +224,10 @@ BonfireHearth 目前以已经验证过的 RC1 炉心流程为第一条成品化�
 BonfireHearth 采用 [MIT License](LICENSE) 开源。
 
 `upstream/Purpur/` 中的上游代码继续保留其原始许可证与版权声明；在分发或修改源码时，请保留这些既有声明。
+
+---
+
+## 联系方式 / Contact
+
+项目问题或合作沟通，请发送邮件至 [mingxi7707@qq.com](mailto:mingxi7707@qq.com)。
+For project questions or collaboration, email [mingxi7707@qq.com](mailto:mingxi7707@qq.com).
